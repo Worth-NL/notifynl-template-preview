@@ -140,6 +140,16 @@ class TaskNamesNL(TaskNames):
     SANITISE_AND_MERGE_LETTER_PARTS = "sanitise-and-merge-letter-parts"
 
 
+# NL workers exit on a lost broker connection instead of reconnecting in-process, so Kubernetes restarts them.
+# Celery's in-process reconnect resets the event-loop hub, and with kombu >= 5.6.1 the new SQS channel then never
+# polls again while the process looks healthy (celery/kombu#2768, still open in kombu 5.7.0). Only the worker
+# consumer reads these two settings; startup keeps retrying.
+CELERY_FAIL_FAST_ON_BROKER_LOSS = {
+    "broker_connection_retry": False,
+    "broker_connection_retry_on_startup": True,
+}
+
+
 class DevNL(Config):
     SERVER_NAME = os.getenv("SERVER_NAME")
     NOTIFY_ENVIRONMENT = "development"
@@ -157,6 +167,7 @@ class DevNL(Config):
 
     CELERY = {
         **Config.CELERY,
+        **CELERY_FAIL_FAST_ON_BROKER_LOSS,
         "broker_url": "http://ministack:4566",
         "broker_transport_options": {
             **{
@@ -193,6 +204,7 @@ class TestNL(Config):
 
     CELERY = {
         **Config.CELERY,
+        **CELERY_FAIL_FAST_ON_BROKER_LOSS,
         "broker_transport_options": {
             key: value for key, value in Config.CELERY["broker_transport_options"].items() if key != "predefined_queues"
         },
@@ -215,6 +227,7 @@ class ProdNL(Config):
 
     CELERY = {
         **Config.CELERY,
+        **CELERY_FAIL_FAST_ON_BROKER_LOSS,
         "broker_transport_options": {
             key: value for key, value in Config.CELERY["broker_transport_options"].items() if key != "predefined_queues"
         },
