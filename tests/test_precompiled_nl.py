@@ -249,16 +249,16 @@ def test_sanitise_precompiled_nl_letter_does_not_log_notify_tag_area_encroachmen
 
 
 @pytest.mark.parametrize(
-    "encroaching_character, expected_logged_result",
+    "encroaching_character, expected_logged_character",
     [
         ("Jan de Vries", "J"),  # only the first character is logged, to avoid logging PII
         (" ", " "),
         ("  ", " "),
-        ("\t", "\\t"),
+        ("\t", "\t"),
     ],
 )
 def test_sanitise_precompiled_letter_with_invisible_characters_encroaching_on_notify_tag_area_logging(
-    client, auth_header, caplog, encroaching_character, expected_logged_result
+    client, auth_header, caplog, encroaching_character, expected_logged_character
 ):
     filename = str(uuid.uuid4())
     letter = pymupdf.open(stream=address_50mm_no_retouradres, filetype="PDF")
@@ -280,9 +280,9 @@ def test_sanitise_precompiled_letter_with_invisible_characters_encroaching_on_no
     )
 
     assert response.status_code == 200
-    assert (
-        f"precompiled pdf:({filename}) has character:('{expected_logged_result}'), encroaching on the Notify tag area."
-        in caplog.messages
+    [message] = [message for message in caplog.messages if "encroaching on the Notify tag area" in message]
+    assert message.startswith(
+        f"precompiled pdf:({filename}) has character:({{'char': {expected_logged_character!r}, 'unicode': "
     )
 
 

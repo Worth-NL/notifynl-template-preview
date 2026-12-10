@@ -1,6 +1,14 @@
-# This file was automatically copied from notifications-utils@130.0.0
+# This file was automatically copied from notifications-utils@103.0.0
 
 exclude-newer = "7 days"
 
 [pip]
 generate-hashes = true
+
+
+# This section was automatically copied from uv-overrides.toml
+
+exclude-newer-package = {
+    brotli = false,
+    certifi = "1d",
+}

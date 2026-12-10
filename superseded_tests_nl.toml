@@ -119,21 +119,6 @@ reason = "UK fixture address fails NL address validation before the check runs"
 twin = ["tests/test_precompiled_nl.py::test_sanitise_precompiled_letter_with_invisible_characters_encroaching_on_notify_tag_area_logging"]
 
 [[test]]
-nodeid = "tests/test_preview/test_preview_precompiled.py::test_precompiled_pdf_caches_png_to_s3"
-reason = "NL serialises the page without pickle, so the cache keys differ"
-twin = ["tests/test_preview/test_preview_precompiled_nl.py::test_precompiled_pdf_caches_png_to_s3"]
-
-[[test]]
-nodeid = "tests/test_preview/test_preview_precompiled.py::test_precompiled_pdf_returns_png_from_cache"
-reason = "NL serialises the page without pickle, so the cache keys differ"
-twin = ["tests/test_preview/test_preview_precompiled_nl.py::test_precompiled_pdf_returns_png_from_cache"]
-
-[[test]]
-nodeid = "tests/test_preview/test_preview_precompiled.py::test_precompiled_pdf_caches_entire_contents_of_page"
-reason = "NL serialises the page without pickle"
-twin = ["tests/test_preview/test_preview_precompiled_nl.py::test_precompiled_pdf_caches_entire_contents_of_page"]
-
-[[test]]
 nodeid = "tests/test_preview/test_preview_templated.py::test_get_pdf_caches_with_correct_keys"
 reason = "The NL letter template changes the cache keys"
 twin = ["tests/test_preview/test_preview_templated_nl.py::test_get_pdf_caches_with_correct_keys"]
