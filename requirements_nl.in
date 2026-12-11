@@ -27,7 +27,7 @@ sentry-sdk[flask,celery]~=1.45
 
 # Run `make bump-utils` to update to the latest version
 # [NOTIFYNL] utils sync branch commit until 103.0.0 is tagged (ADR cross-cutting 0015): repin before merging
-notifications-utils @ git+https://github.com/Worth-NL/notifynl-utils.git@c32a35704064ffea4f1be474cd4a4ea3f86a2852
+notifications-utils @ git+https://github.com/Worth-NL/notifynl-utils.git@103.0.0
 
 opentelemetry-distro[otlp]
 opentelemetry-instrumentation-asyncio
