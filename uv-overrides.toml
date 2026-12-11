@@ -1,0 +1,4 @@
+exclude-newer-package = {
+    brotli = false,
+    certifi = "1d",
+}

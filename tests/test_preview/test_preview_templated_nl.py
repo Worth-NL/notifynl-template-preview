@@ -79,7 +79,7 @@ def test_get_png_caches_with_correct_keys(
 
     # the key hashes the rendered PDF, including font subsets made by the Dockerfile_nl image's HarfBuzz,
     # so a HarfBuzz or font package change in that image changes it
-    expected_cache_key = "pngs/1953faafc5949b0ca76a7d25d5ece53097539b4b.png"
+    expected_cache_key = "pngs/812b5c0ddf57d1fc040cce329d47873ed973b32e.png"
     resp = view_letter_template_png()
 
     assert resp.status_code == 200

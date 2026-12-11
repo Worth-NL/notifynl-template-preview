@@ -139,7 +139,7 @@ def test_get_png_caches_with_correct_keys(
     mocked_cache_get,
     mocked_cache_set,
 ):
-    expected_cache_key = "pngs/71fd2d0984d8798701342c03d266aa37aaf7dfd9.png"
+    expected_cache_key = "pngs/51bda56f4e4726dce51efa3766c445b59b03e502.png"
     resp = view_letter_template_png()
 
     assert resp.status_code == 200

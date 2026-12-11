@@ -6,20 +6,19 @@ pycurl==7.45.7
 
 # PDF libraries (manual testing needed to bump these)
 wand==0.7.2
-# pypdf kept ahead of upstream's cautious 3.13 pin - NL bumped past the printable-area
-# bug described below and hasn't hit it since
-# https://govuk.zendesk.com/agent/tickets/5555290
+pypdf==6.21.4
 reportlab==4.4.9
 pdf2image==1.17.0
 PyMuPDF==1.28.2
+WeasyPrint==70
 
 # Weasyprint subdependencies which are probably safe to bump but we can’t be sure
 pillow==13.0.0
-pydyf==0.11.0
-pyphen==0.12.0
-tinycss2==1.5.0
-fonttools==4.61.0
-cssselect2==0.8.0
+pydyf==0.12.1
+pyphen==0.18.1
+tinycss2==1.5.1
+fonttools==4.65.0
+cssselect2==0.10.1
 
 # Other miscellaneous dependencies
 jsonschema~=4.25
@@ -27,9 +26,8 @@ Flask-HTTPAuth~=4.8
 sentry-sdk[flask,celery]~=1.45
 
 # Run `make bump-utils` to update to the latest version
-notifications-utils @ git+https://github.com/Worth-NL/notifynl-utils.git@102.0.6
-
-git+https://github.com/alphagov/gds_metrics_python.git@6f1840a57b6fb1ee40b7e84f2f18ec229de8aa72
+# [NOTIFYNL] utils sync branch commit until 103.0.0 is tagged (ADR cross-cutting 0015): repin before merging
+notifications-utils @ git+https://github.com/Worth-NL/notifynl-utils.git@103.0.0
 
 opentelemetry-distro[otlp]
 opentelemetry-instrumentation-asyncio
@@ -51,5 +49,4 @@ opentelemetry-instrumentation-requests
 opentelemetry-instrumentation-urllib3
 
 # [NOTIFYNL] vulnerability pins
-WeasyPrint>=70.0
 brotli>=1.2.1
